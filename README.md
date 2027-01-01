@@ -15,7 +15,7 @@
 
 ```bash
 mkdir -p ~/miying2 && cd ~/miying2 \
-  && curl -fL -o docker-compose.yml https://raw.githubusercontent.com/supertrueli6-svg/miying2-release/main/docker-compose.yml \
+  && curl -fL -o docker-compose.yml https://github.com/supertrueli6-svg/miying2-release/releases/latest/download/docker-compose.yml \
   && docker compose up -d
 ```
 

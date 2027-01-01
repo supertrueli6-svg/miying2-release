@@ -1,0 +1,26 @@
+# 觅影 2.0 · Docker 容器版 —— 直接拉取 GHCR 镜像（无需构建）
+# 用法：保存为 docker-compose.yml 后执行  docker compose up -d
+services:
+  miying2:
+    image: ghcr.io/supertrueli6-svg/miying2:latest
+    container_name: miying2
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
+      MEDIA_DIRS: /media/library
+      PUID: 1000
+      PGID: 1000
+      # 宿主机映射端口（改这里即可换端口）
+      WEB_PUBLIC_PORT: "8788"
+      LEGACY_EMBY_PUBLIC_PORT: "8789"
+      DRAMA_EMBY_PUBLIC_PORT: "8790"
+      SCRAPER_MODE: watch
+      SCRAPER_AUTOSTART: "true"
+      SCRAPER_AUTORESTART: "true"
+    ports:
+      - "${WEB_PUBLIC_PORT:-8788}:8787"          # 2.0 Web 界面 + 虚拟库
+      - "${LEGACY_EMBY_PUBLIC_PORT:-8789}:8788"  # 1.0 本地媒体库（Emby 协议）
+      - "${DRAMA_EMBY_PUBLIC_PORT:-8790}:8790"   # 短剧库（上传短剧核心组件后生效）
+    volumes:
+      - ${MEDIA_HOST_DIR:-./media}:/media/library
+      - ./config:/config

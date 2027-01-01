@@ -23,7 +23,7 @@ mkdir -p ~/miying2 && cd ~/miying2 \
   && curl -fL -o miying2-empty.zip https://github.com/supertrueli6-svg/miying2-release/releases/download/v2.1.45/miying2-empty-2.1.45.zip \
   && unzip -oq miying2-empty.zip \
   && cd miying2-empty \
-  && sudo docker compose up -d --build
+  && docker compose up -d --build
 ```
 
 执行完检查：
